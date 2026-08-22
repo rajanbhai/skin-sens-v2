@@ -42,7 +42,7 @@ async def do_predict(request: Request, identifier: str = Form(...)):
         if r.get("chemistry", {}).get("error"):
             reports.append(f"<pre class='err'>{r.get('input_id','?')}: could not resolve</pre>")
         else:
-            reports.append(pipeline.pretty_report(r))
+            reports.append(f"<pre>{pipeline.pretty_report(r)}</pre>")
     html = "<hr>".join(reports)
     return templates.TemplateResponse(name="index.html", request=request,
                                       context={"report": html, "input": identifier})
